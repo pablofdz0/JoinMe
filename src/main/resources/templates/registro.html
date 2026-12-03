@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear c</title>
+</head>
+<body>
+    <h1>Registro</h1>
+
+    <form th:action="@{/templates/registro}" th:object="${registroForm}" method="post">
+        <p><label>Nombre: <input type="text" th:field="*{nombre}"></label>
+            <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span></p>
+
+        <p><label>email: <input type="email" th:field="*{email}"></label>
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
+
+        <p><label>Contraseña: <input type="password" th:field="*{password}"></label>
+            <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span></p>
+
+        <p><label>Confirmar contraseña: <input type="password" th:field="*{confirmpassword}"></label>
+            <span th:if="${#fields.hasErrors('confirmpassword')}" th:errors="*{confirmpassword}"></span></p>
+
+        <button type="submit">Registrar</button>
+
+    </form>
+
+    <a th:href="@{/login}">Volver</a>
+</body>
+</html>
