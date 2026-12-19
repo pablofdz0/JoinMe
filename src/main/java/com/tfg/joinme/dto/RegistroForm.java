@@ -18,7 +18,7 @@ public class RegistroForm {
     private String password;
 
     @NotBlank(message = "Repite la contraseña")
-    private String confirmpassword;
+    private String confirmarPassword;
 
     public String getNombre() {
         return nombre;
@@ -32,8 +32,8 @@ public class RegistroForm {
         return password;
     }
 
-    public String getConfirmpassword() {
-        return confirmpassword;
+    public String getConfirmarPassword() {
+        return confirmarPassword;
     }
 
     public void setNombre(String nombre) {
@@ -48,7 +48,7 @@ public class RegistroForm {
         this.password = password;
     }
 
-    public void setConfirmpassword(String confirmpassword) {
-        this.confirmpassword = confirmpassword;
+    public void setConfirmarPassword(String confirmarPassword) {
+        this.confirmarPassword = confirmarPassword;
     }
 }
