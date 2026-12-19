@@ -1,11 +1,9 @@
 package com.tfg.joinme.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
+
 
 @Entity
 public class Viaje {
@@ -14,21 +12,28 @@ public class Viaje {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "usuario_id")
+    private Usuario propietario;
+
 
     private String nombre;
     private String destino;
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
 
+
+
     protected Viaje(){
     }
 
-    public Viaje(String nombre, String destino, LocalDate fechaInicio, LocalDate fechaFin)
+    public Viaje(String nombre, String destino, LocalDate fechaInicio, LocalDate fechaFin, Usuario propietario)
     {
         this.nombre = nombre;
         this.destino = destino;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
+        this.propietario = propietario;
     }
 
 
@@ -49,5 +54,6 @@ public class Viaje {
         return this.fechaFin;
     }
 
+    public Usuario getUsuario(){ return this.propietario; }
 
 }
