@@ -19,7 +19,7 @@ import java.util.Objects;
 public class RegistroController {
 
     private final UsuarioService usuarioService;
-    private Object resultado;
+    private Object restult;
 
     public RegistroController(UsuarioService usuarioService){
         this.usuarioService = usuarioService;
@@ -33,8 +33,8 @@ public class RegistroController {
 
     @PostMapping
     public String registrar (@Valid @ModelAttribute RegistroForm registroForm, BindingResult result){
-        if(!Objects.equals(registroForm.getPassword(), registroForm.getConfirmpassword())){
-            result.rejectValue("confirmarPassword", "passWord.noCoinicide",
+        if(!Objects.equals(registroForm.getPassword(), registroForm.getConfirmarPassword())){
+            result.rejectValue("confirmarPassword", "password.noCoinicide",
                     "Las contraseñas no coinciden");
         }
 
